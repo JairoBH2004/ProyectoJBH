@@ -1,4 +1,4 @@
-/* static/css/main.css - Diseño Elegante y Moderno */
+/* static/css/main.css - Diseño Elegante y Moderno Completo */
 :root {
     --primary: #6366f1;
     --primary-light: #818cf8;
@@ -110,26 +110,28 @@ body {
     background: rgba(99, 102, 241, 0.08);
 }
 
+/* Flecha del Dropdown (Chevron alineado hacia abajo) */
 .navbar-elegante .nav-link.dropdown-toggle::after {
     border: none;
     position: static;
     display: inline-block;
-    width: 0.3em;
-    height: 0.3em;
-    border-right: 1.5px solid;
-    border-bottom: 1.5px solid;
-    transform: rotate(-45deg);
-    margin-left: 4px;
-    transition: all 0.3s ease;
+    width: 0.45em;
+    height: 0.45em;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg); 
+    margin-left: 8px;
+    transition: transform 0.25s ease;
+    vertical-align: middle;
 }
 
-.navbar-elegante .nav-link.show.dropdown-toggle::after,
-.navbar-elegante .nav-link:hover.dropdown-toggle::after {
-    transform: rotate(135deg);
-    margin-top: -2px;
+/* Rotación suave al abrir el menú */
+.navbar-elegante .nav-link.show.dropdown-toggle::after {
+    transform: rotate(-135deg); 
+    margin-top: 4px;
 }
 
-/* Dropdown Menu */
+/* Dropdown Menu Estándar */
 .dropdown-menu-elegante {
     background: var(--bg-white);
     border: 1px solid var(--border-light);
@@ -137,18 +139,6 @@ body {
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
     padding: 8px 0;
     margin-top: 12px;
-    animation: dropdownSlideDown 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-@keyframes dropdownSlideDown {
-    from {
-        opacity: 0;
-        transform: translateY(-8px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
 }
 
 .dropdown-menu-elegante .dropdown-header {
@@ -205,6 +195,69 @@ body {
 
 .navbar-toggler-icon {
     background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%236366f1' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2.5' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* ==================== COMPORTAMIENTO HORIZONTAL EXCLUSIVO EN PC (CAPA FLOTANTE) ==================== */
+@media (min-width: 992px) {
+    /* Mantiene los botones alineados de izquierda a derecha */
+    .navbar-nav {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        gap: 8px !important;
+    }
+
+    /* Cada pestaña actúa como eje relativo del submenú */
+    .navbar-nav .nav-item.dropdown {
+        position: relative !important;
+    }
+
+    /* La lista cae directamente abajo en forma absoluta sin arrastrar el contenido inferior */
+    .dropdown-menu-elegante {
+        position: absolute !important;
+        top: 100% !important;   
+        left: 0 !important;      
+        right: auto !important;
+        min-width: 250px !important; 
+        background: #ffffff !important;
+        border: 1px solid var(--border-light) !important;
+        border-radius: 12px !important;
+        box-shadow: 0 15px 35px rgba(99, 102, 241, 0.1) !important;
+        margin-top: 8px !important;
+        z-index: 1050 !important; /* Pasa por encima de cualquier componente de abajo */
+        display: none;
+    }
+
+    /* Animación elástica de caída */
+    .dropdown-menu-elegante.show {
+        display: block !important;
+        animation: desktopPopup 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+    }
+}
+
+@keyframes desktopPopup {
+    from { opacity: 0; transform: translateY(10px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ==================== VISTA MÓVIL/TABLETA (Por si acaso) ==================== */
+@media (max-width: 991.98px) {
+    .navbar-collapse {
+        background: var(--bg-white);
+        border-radius: 12px;
+        padding: 12px;
+        margin-top: 10px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        border: 1px solid var(--border-light);
+    }
+    .navbar-elegante .navbar-nav { gap: 4px; }
+    .dropdown-menu-elegante {
+        background: var(--bg-light) !important;
+        border: none;
+        box-shadow: none;
+        padding-left: 12px;
+        margin: 4px 0;
+    }
 }
 
 /* ==================== CONTENEDOR PRINCIPAL ==================== */
@@ -351,7 +404,6 @@ h1 {
     display: flex;
     align-items: center;
     gap: 16px;
-    animation: slideInLeft 0.5s ease-out;
 }
 
 h1 i {
@@ -377,17 +429,6 @@ h3 {
 h4 {
     font-size: 1.1rem;
     margin-bottom: 12px;
-}
-
-@keyframes slideInLeft {
-    from {
-        opacity: 0;
-        transform: translateX(-20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
 }
 
 /* ==================== TABLAS ==================== */
@@ -418,7 +459,6 @@ h4 {
 .table tbody tr {
     transition: all 0.25s ease;
     border-bottom: 1px solid var(--border-light);
-    animation: fadeIn 0.4s ease-out;
 }
 
 .table tbody tr:last-child {
@@ -436,15 +476,6 @@ h4 {
     vertical-align: middle;
     font-weight: 500;
     color: var(--text-dark);
-}
-
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
-    }
 }
 
 /* ==================== TARJETAS ==================== */
@@ -491,7 +522,6 @@ h4 {
     font-size: 0.75rem;
     letter-spacing: 0.3px;
     text-transform: uppercase;
-    animation: slideInUp 0.3s ease-out;
 }
 
 .badge-primary {
@@ -514,15 +544,9 @@ h4 {
     color: var(--danger);
 }
 
-@keyframes slideInUp {
-    from {
-        opacity: 0;
-        transform: translateY(10px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+.badge:hover {
+    transform: scale(1.1);
+    transition: all 0.2s ease;
 }
 
 /* ==================== BOTONES ==================== */
@@ -627,7 +651,7 @@ h4 {
 }
 
 /* ==================== FORMULARIOS ==================== */
-.form-control {
+.form-control, .form-select {
     border: 1px solid var(--border-light);
     border-radius: 8px;
     padding: 12px 14px;
@@ -637,14 +661,15 @@ h4 {
     color: var(--text-dark);
 }
 
-.form-control:focus {
+.form-control:focus, .form-select:focus {
     border-color: var(--primary);
     box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
     outline: none;
 }
 
 .form-control::placeholder {
-    color: var(--text-muted);
+    color: rgba(99, 102, 241, 0.4);
+    font-style: italic;
 }
 
 .form-label {
@@ -654,58 +679,12 @@ h4 {
     font-size: 0.95rem;
 }
 
-/* ==================== RESPONSIVE ==================== */
-@media (max-width: 768px) {
-    h1 {
-        font-size: 1.8rem;
-        gap: 10px;
-    }
-
-    h1 i {
-        font-size: 2rem;
-    }
-
-    h2 {
-        font-size: 1.4rem;
-    }
-
-    .main-container {
-        padding: 24px 0;
-    }
-
-    .table thead th {
-        padding: 12px 8px;
-        font-size: 0.75rem;
-    }
-
-    .table td {
-        padding: 12px 8px;
-        font-size: 0.9rem;
-    }
-
-    .btn {
-        padding: 10px 20px;
-        font-size: 0.9rem;
-    }
-}
-
-.badge:hover {
-    transform: scale(1.1);
-    transition: all 0.2s ease;
-}
-
-/* EFECTOS DE ENLACES */
+/* EFECTOS GENERALES DE ENLACES */
 a {
     transition: all 0.2s ease;
 }
 
-/* MEJORA DE INPUTS */
-.form-control::placeholder {
-    color: rgba(99, 102, 241, 0.4);
-    font-style: italic;
-}
-
-/* SOMBRAS MEJORADAS */
+/* SOMBRAS UTILES */
 .shadow-sm {
     box-shadow: 0 2px 8px rgba(34, 197, 94, 0.08) !important;
 }
