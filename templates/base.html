@@ -1,0 +1,163 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Gestión Educativa Profesional{% endblock %}</title>
+    
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+    <link rel="stylesheet" href="{% static 'css/animations.css' %}">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- NAVBAR ELEGANTE Y MINIMALISTA -->
+    <nav class="navbar navbar-expand-lg navbar-elegante navbar-sticky">
+        <div class="container-fluid px-4">
+            <!-- Brand -->
+            <a class="navbar-brand" href="{% url 'index' %}">
+                <div class="brand-content">
+                    <i class="bi bi-mortarboard"></i>
+                    <span>EduPro</span>
+                </div>
+            </a>
+            
+            <!-- Toggle Button -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <!-- Navigation Items -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <!-- Inicio -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'index' %}">
+                            <i class="bi bi-house"></i>
+                            <span>Inicio</span>
+                        </a>
+                    </li>
+
+                    <!-- Contenido -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-images"></i>
+                            <span>Contenido</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-elegante">
+                            <li class="dropdown-header">Multimedia</li>
+                            <li><a class="dropdown-item" href="{% url 'galeria' %}">
+                                <i class="bi bi-image"></i> Galería
+                            </a></li>
+                            <li><a class="dropdown-item" href="{% url 'lista' %}">
+                                <i class="bi bi-info-circle"></i> Información
+                            </a></li>
+                        </ul>
+                    </li>
+
+                    <!-- Comunidad -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-people"></i>
+                            <span>Comunidad</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-elegante">
+                            <li class="dropdown-header">Conéctate con nosotros</li>
+                            <li><a class="dropdown-item" href="{% url 'nosotros' %}">
+                                <i class="bi bi-person-hearts"></i> Sobre Nosotros
+                            </a></li>
+                            <li><a class="dropdown-item" href="{% url 'contacto' %}">
+                                <i class="bi bi-envelope"></i> Contacto
+                            </a></li>
+                        </ul>
+                    </li>
+
+                    <!-- Gestión Académica -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-book"></i>
+                            <span>Académica</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-elegante">
+                            <li class="dropdown-header">Gestión Educativa</li>
+                            <li><a class="dropdown-item" href="{% url 'lista_estudiantes' %}">
+                                <i class="bi bi-person-check"></i> Estudiantes
+                            </a></li>
+                            <li><a class="dropdown-item" href="{% url 'crear_estudiante' %}">
+                                <i class="bi bi-person-plus"></i> Nuevo Estudiante
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li class="dropdown-header">Programas</li>
+                            <li><a class="dropdown-item" href="{% url 'lista_carreras' %}">
+                                <i class="bi bi-bookmark"></i> Carreras
+                            </a></li>
+                            <li><a class="dropdown-item" href="{% url 'crear_carrera' %}">
+                                <i class="bi bi-plus-circle"></i> Nueva Carrera
+                            </a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main-container">
+        <div class="container-lg">
+            {% block content %}
+            {% endblock %}
+        </div>
+    </main>
+
+    <!-- FOOTER ELEGANTE -->
+    <footer class="footer-elegante">
+        <div class="container-fluid">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h6><i class="bi bi-mortarboard"></i> EduPro</h6>
+                    <p>Sistema de Gestión Educativa Profesional</p>
+                </div>
+                <div class="footer-divider"></div>
+                <div class="footer-section">
+                    <small>&copy; 2026 Todos los derechos reservados | Desarrollado con <i class="bi bi-heart-fill"></i> Django</small>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Navbar sticky con efectos suaves
+        let lastScrollTop = 0;
+        const navbar = document.querySelector('.navbar-sticky');
+
+        window.addEventListener('scroll', function() {
+            let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            
+            if (scrollTop > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+            
+            lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+        });
+
+        // Cerrar navbar en dispositivos móviles al hacer clic en un link
+        document.addEventListener('click', function(event) {
+            const navbarCollapse = document.querySelector('#navbarNav');
+            const navbarToggler = document.querySelector('.navbar-toggler');
+            
+            // Si el clic es en un link del menú y el navbar está abierto, cerrarlo
+            if (event.target.closest('.nav-link') && navbarCollapse.classList.contains('show')) {
+                navbarToggler.click();
+            }
+        });
+    </script>
+</body>
+</html>
+

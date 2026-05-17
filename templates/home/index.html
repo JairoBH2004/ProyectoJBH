@@ -1,0 +1,484 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Gestión Educativa Profesional - Mi Proyecto{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION - PÁGINA 1 -->
+<section class="page-section hero-section" style="background: linear-gradient(135deg, #f8fafc 0%, var(--bg-gray) 100%); padding: 80px 0; min-height: 100vh; display: flex; align-items: center;">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <div class="hero-content">
+                    <span class="badge bg-primary mb-3" style="font-size: 0.85rem;">✨ Solución Educativa Moderna</span>
+                    <h1 class="display-3 fw-bold mb-4" style="color: var(--text-dark); line-height: 1.2;">
+                        Gestión Integral de Estudiantes y Carreras
+                    </h1>
+                    <p class="lead text-muted mb-4" style="font-size: 1.1rem; line-height: 1.8;">
+                        Plataforma profesional diseñada para administrar la información académica de tu institución de forma eficiente, moderna y segura.
+                    </p>
+                    <div class="d-flex gap-3 flex-wrap">
+                        <a href="{% url 'lista_estudiantes' %}" class="btn btn-primary btn-lg">
+                            <i class="bi bi-people-fill me-2"></i>Ver Estudiantes
+                        </a>
+                        <a href="{% url 'lista_carreras' %}" class="btn btn-outline-primary btn-lg">
+                            <i class="bi bi-bookmark me-2"></i>Carreras
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="hero-image">
+                    <img src="{% static 'img/imagen2.jpg' %}" alt="Gestión Educativa" class="img-fluid rounded-4" style="box-shadow: 0 20px 50px rgba(99, 102, 241, 0.15);">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CARACTERÍSTICAS - PÁGINA 2 -->
+<section class="page-section features-section" style="background: var(--bg-white); padding: 80px 0; min-height: auto;">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="badge bg-primary mb-3" style="font-size: 0.85rem;">CAPACIDADES</span>
+            <h2 class="display-5 fw-bold mb-3">Características Principales</h2>
+            <p class="lead text-muted" style="max-width: 600px; margin: 0 auto;">Todo lo que necesitas para administrar tu institución educativa de manera profesional</p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Feature 1 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card card card-custom h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon mb-3" style="font-size: 3rem; background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                            <i class="bi bi-people-fill"></i>
+                        </div>
+                        <h5 class="card-title fw-bold mb-2">Gestión de Estudiantes</h5>
+                        <p class="card-text text-muted mb-0">
+                            Administra fácilmente la información de todos los estudiantes, desde su registro hasta sus datos académicos.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card card card-custom h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon mb-3" style="font-size: 3rem; background: linear-gradient(135deg, var(--accent) 0%, var(--secondary) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                            <i class="bi bi-bookmark"></i>
+                        </div>
+                        <h5 class="card-title fw-bold mb-2">Carreras Profesionales</h5>
+                        <p class="card-text text-muted mb-0">
+                            Organiza y gestiona todas las carreras académicas disponibles con sus descripción y modalidades.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card card card-custom h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon mb-3" style="font-size: 3rem; background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                            <i class="bi bi-graph-up"></i>
+                        </div>
+                        <h5 class="card-title fw-bold mb-2">Reportes y Análisis</h5>
+                        <p class="card-text text-muted mb-0">
+                            Obtén insights y reportes detallados para tomar decisiones académicas informadas.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SECCIONES PRINCIPALES - PÁGINA 3 -->
+<section class="page-section sections-section" style="background: linear-gradient(135deg, #f8fafc 0%, var(--bg-gray) 100%); padding: 80px 0; min-height: auto;">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="badge bg-primary mb-3" style="font-size: 0.85rem;">EXPLORAR</span>
+            <h2 class="display-5 fw-bold mb-3">Nuestras Principales Secciones</h2>
+            <p class="lead text-muted" style="max-width: 600px; margin: 0 auto;">Accede rápidamente a las áreas principales del sistema</p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Galería -->
+            <div class="col-lg-6">
+                <a href="{% url 'galeria' %}" class="section-link card card-custom overflow-hidden" style="text-decoration: none; min-height: 300px;">
+                    <div class="row g-0 h-100">
+                        <div class="col-md-6 bg-light d-flex align-items-center justify-content-center">
+                            <i class="bi bi-images" style="font-size: 5rem; background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; opacity: 0.6;"></i>
+                        </div>
+                        <div class="col-md-6 d-flex flex-column justify-content-center p-4">
+                            <h4 class="fw-bold mb-2" style="color: var(--text-dark);">Galería</h4>
+                            <p class="text-muted mb-3">Explora nuestra galería de imágenes y recursos visuales del sistema.</p>
+                            <div class="mt-auto">
+                                <span class="badge bg-primary">Explorar <i class="bi bi-arrow-right ms-1"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Contacto -->
+            <div class="col-lg-6">
+                <a href="{% url 'contacto' %}" class="section-link card card-custom overflow-hidden" style="text-decoration: none; min-height: 300px;">
+                    <div class="row g-0 h-100">
+                        <div class="col-md-6 bg-light d-flex align-items-center justify-content-center">
+                            <i class="bi bi-envelope" style="font-size: 5rem; background: linear-gradient(135deg, var(--accent) 0%, var(--secondary) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; opacity: 0.6;"></i>
+                        </div>
+                        <div class="col-md-6 d-flex flex-column justify-content-center p-4">
+                            <h4 class="fw-bold mb-2" style="color: var(--text-dark);">Contacto</h4>
+                            <p class="text-muted mb-3">Ponte en contacto con nosotros para más información y soporte.</p>
+                            <div class="mt-auto">
+                                <span class="badge bg-primary">Contactar <i class="bi bi-arrow-right ms-1"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ESTADÍSTICAS - PÁGINA 4 -->
+<section class="page-section stats-section" style="background: var(--bg-white); padding: 80px 0; min-height: auto;">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="badge bg-primary mb-3" style="font-size: 0.85rem;">ESTADÍSTICAS</span>
+            <h2 class="display-5 fw-bold mb-3">Resumen del Sistema</h2>
+        </div>
+
+        <div class="row g-4">
+            <!-- Estudiantes -->
+            <div class="col-lg-3 col-md-6">
+                <div class="card card-custom">
+                    <div class="card-body text-center p-4">
+                        <div class="mb-3">
+                            <i class="bi bi-person-fill" style="font-size: 2.5rem; color: var(--primary);"></i>
+                        </div>
+                        <h6 class="text-muted mb-2">Estudiantes</h6>
+                        <h2 class="fw-bold" style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">0</h2>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Carreras -->
+            <div class="col-lg-3 col-md-6">
+                <div class="card card-custom">
+                    <div class="card-body text-center p-4">
+                        <div class="mb-3">
+                            <i class="bi bi-bookmark-fill" style="font-size: 2.5rem; color: var(--accent);"></i>
+                        </div>
+                        <h6 class="text-muted mb-2">Carreras</h6>
+                        <h2 class="fw-bold" style="background: linear-gradient(135deg, var(--accent) 0%, var(--secondary) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">0</h2>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Seguridad -->
+            <div class="col-lg-3 col-md-6">
+                <div class="card card-custom">
+                    <div class="card-body text-center p-4">
+                        <div class="mb-3">
+                            <i class="bi bi-shield-check" style="font-size: 2.5rem; color: var(--success);"></i>
+                        </div>
+                        <h6 class="text-muted mb-2">Seguridad</h6>
+                        <h2 class="fw-bold" style="color: var(--success);">100%</h2>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Uptime -->
+            <div class="col-lg-3 col-md-6">
+                <div class="card card-custom">
+                    <div class="card-body text-center p-4">
+                        <div class="mb-3">
+                            <i class="bi bi-lightning-charge-fill" style="font-size: 2.5rem; color: #f59e0b;"></i>
+                        </div>
+                        <h6 class="text-muted mb-2">Disponibilidad</h6>
+                        <h2 class="fw-bold" style="color: #f59e0b;">99.9%</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- BENEFICIOS - PÁGINA 5 -->
+<section class="page-section benefits-section" style="background: linear-gradient(135deg, #f8fafc 0%, var(--bg-gray) 100%); padding: 80px 0; min-height: auto;">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="badge bg-primary mb-3" style="font-size: 0.85rem;">VENTAJAS</span>
+            <h2 class="display-5 fw-bold mb-3">Por qué elegir nuestro sistema</h2>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="card card-custom text-center p-4">
+                    <div class="mb-3">
+                        <i class="bi bi-shield-check" style="font-size: 2rem; color: var(--success);"></i>
+                    </div>
+                    <h6 class="fw-bold">Seguro</h6>
+                    <p class="small text-muted">Protección de datos con estándares modernos</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card card-custom text-center p-4">
+                    <div class="mb-3">
+                        <i class="bi bi-lightning-fill" style="font-size: 2rem; color: #f59e0b;"></i>
+                    </div>
+                    <h6 class="fw-bold">Rápido</h6>
+                    <p class="small text-muted">Interfaz optimizada y responsive</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card card-custom text-center p-4">
+                    <div class="mb-3">
+                        <i class="bi bi-palette-fill" style="font-size: 2rem; color: var(--secondary);"></i>
+                    </div>
+                    <h6 class="fw-bold">Elegante</h6>
+                    <p class="small text-muted">Diseño moderno y profesional</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card card-custom text-center p-4">
+                    <div class="mb-3">
+                        <i class="bi bi-gear-fill" style="font-size: 2rem; color: var(--primary);"></i>
+                    </div>
+                    <h6 class="fw-bold">Flexible</h6>
+                    <p class="small text-muted">Fácil de personalizar y mantener</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .page-section {
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-section {
+        animation: fadeIn 0.8s ease-out;
+    }
+
+    .hero-content {
+        animation: slideInLeft 0.8s ease-out;
+    }
+
+    .hero-image {
+        animation: slideInRight 0.8s ease-out;
+    }
+
+    @keyframes slideInLeft {
+        from {
+            opacity: 0;
+            transform: translateX(-40px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    @keyframes slideInRight {
+        from {
+            opacity: 0;
+            transform: translateX(40px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+
+    .feature-card {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .feature-card:hover {
+        transform: translateY(-12px);
+        box-shadow: 0 20px 40px rgba(99, 102, 241, 0.15) !important;
+    }
+
+    .feature-icon {
+        transition: all 0.3s ease;
+    }
+
+    .feature-card:hover .feature-icon {
+        transform: scale(1.15);
+    }
+
+    .section-link {
+        transition: all 0.3s ease;
+        text-decoration: none !important;
+        color: inherit;
+    }
+
+    .section-link:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 50px rgba(99, 102, 241, 0.2) !important;
+    }
+
+    .badge {
+        transition: all 0.2s ease;
+    }
+
+    .section-link:hover .badge {
+        transform: translateX(4px);
+    }
+
+    @media (max-width: 768px) {
+        .hero-section {
+            padding: 60px 0 !important;
+            min-height: auto !important;
+        }
+
+        .page-section {
+            padding: 60px 0 !important;
+        }
+
+        .display-3 {
+            font-size: 2rem !important;
+        }
+
+        .display-5 {
+            font-size: 1.8rem !important;
+        }
+    }
+</style>
+
+{% endblock %}
+
+    .hero-image {
+        animation: fadeInRight 0.8s ease-out;
+    }
+
+    @keyframes fadeInLeft {
+        from {
+            opacity: 0;
+            transform: translateX(-30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    @keyframes fadeInRight {
+        from {
+            opacity: 0;
+            transform: translateX(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    .feature-card {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .feature-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(34, 197, 94, 0.15) !important;
+    }
+
+    .feature-icon {
+        transition: all 0.3s ease;
+    }
+
+    .feature-card:hover .feature-icon {
+        transform: scale(1.2);
+    }
+
+    .section-link {
+        transition: all 0.3s ease;
+        text-decoration: none !important;
+        color: inherit;
+    }
+
+    .section-link:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 16px 40px rgba(34, 197, 94, 0.18) !important;
+    }
+
+    .badge {
+        transition: all 0.2s ease;
+    }
+
+    .section-link:hover .badge {
+        transform: translateX(4px);
+    }
+</style>
+
+        <div class="card card-custom">
+            <div class="card-body text-center">
+                <div class="mb-3">
+                    <i class="bi bi-bookmark-fill" style="font-size: 2.5rem; color: #a78bfa;"></i>
+                </div>
+                <h6 class="text-muted mb-2">Carreras</h6>
+                <h2 class="fw-bold" style="color: #a78bfa;">0</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Características -->
+<div class="mt-5">
+    <h2 class="mb-4"><i class="bi bi-star-fill me-2"></i>Características Principales</h2>
+    <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+            <div class="card card-custom text-center p-4">
+                <div class="mb-3">
+                    <i class="bi bi-shield-check" style="font-size: 2rem; color: #34d399;"></i>
+                </div>
+                <h6 class="fw-bold">Seguro</h6>
+                <p class="small text-muted">Protección de datos con estándares modernos</p>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="card card-custom text-center p-4">
+                <div class="mb-3">
+                    <i class="bi bi-lightning-fill" style="font-size: 2rem; color: #fbbf24;"></i>
+                </div>
+                <h6 class="fw-bold">Rápido</h6>
+                <p class="small text-muted">Interfaz optimizada y responsive</p>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="card card-custom text-center p-4">
+                <div class="mb-3">
+                    <i class="bi bi-palette-fill" style="font-size: 2rem; color: #a78bfa;"></i>
+                </div>
+                <h6 class="fw-bold">Elegante</h6>
+                <p class="small text-muted">Diseño moderno y profesional</p>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="card card-custom text-center p-4">
+                <div class="mb-3">
+                    <i class="bi bi-gear-fill" style="font-size: 2rem; color: #06b6d4;"></i>
+                </div>
+                <h6 class="fw-bold">Flexible</h6>
+                <p class="small text-muted">Fácil de personalizar y mantener</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

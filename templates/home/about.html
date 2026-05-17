@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Acerca de Nosotros{% endblock %}
+
+{% block content %}
+<div class="mb-5">
+    <h1><i class="bi bi-info-circle me-2"></i>Acerca de Nosotros</h1>
+    <p class="lead text-muted">Conoce más sobre nuestro proyecto y misión</p>
+</div>
+
+<div class="row align-items-center">
+    <div class="col-lg-6 mb-4">
+        <div class="card card-custom p-4">
+            <h3 class="mb-4 fw-bold">
+                <span style="background: linear-gradient(90deg, #6366f1, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                    Nuestra Misión
+                </span>
+            </h3>
+            <p class="text-muted mb-3">
+                Somos un equipo comprometido con la excelencia en la educación. Nuestro sistema de gestión de estudiantes está diseñado para facilitar la administración académica y mejorar la experiencia educativa.
+            </p>
+            <p class="text-muted mb-3">
+                Creemos en la importancia de la tecnología moderna para transformar la educación, haciendo procesos más eficientes, transparentes y accesibles.
+            </p>
+            <ul class="list-unstyled">
+                <li class="mb-2"><i class="bi bi-check-circle me-2" style="color: #34d399;"></i><strong>Educación de Calidad</strong></li>
+                <li class="mb-2"><i class="bi bi-check-circle me-2" style="color: #34d399;"></i><strong>Innovación Tecnológica</strong></li>
+                <li class="mb-2"><i class="bi bi-check-circle me-2" style="color: #34d399;"></i><strong>Compromiso Social</strong></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card card-custom p-4">
+            <h3 class="mb-4 fw-bold">
+                <span style="background: linear-gradient(90deg, #a78bfa, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                    Nuestros Valores
+                </span>
+            </h3>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="text-center p-3 rounded-3" style="background: rgba(99, 102, 241, 0.1);">
+                        <i class="bi bi-heart-fill mb-2 d-block" style="font-size: 2rem; color: #ef4444;"></i>
+                        <h6 class="fw-bold">Pasión</h6>
+                        <p class="small text-muted">Por lo que hacemos</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="text-center p-3 rounded-3" style="background: rgba(167, 139, 250, 0.1);">
+                        <i class="bi bi-lightning-fill mb-2 d-block" style="font-size: 2rem; color: #fbbf24;"></i>
+                        <h6 class="fw-bold">Excelencia</h6>
+                        <p class="small text-muted">En cada detalle</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="text-center p-3 rounded-3" style="background: rgba(52, 211, 153, 0.1);">
+                        <i class="bi bi-people-fill mb-2 d-block" style="font-size: 2rem; color: #34d399;"></i>
+                        <h6 class="fw-bold">Colaboración</h6>
+                        <p class="small text-muted">Trabajando juntos</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="text-center p-3 rounded-3" style="background: rgba(6, 182, 212, 0.1);">
+                        <i class="bi bi-shield-check mb-2 d-block" style="font-size: 2rem; color: #06b6d4;"></i>
+                        <h6 class="fw-bold">Integridad</h6>
+                        <p class="small text-muted">Siempre honesto</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

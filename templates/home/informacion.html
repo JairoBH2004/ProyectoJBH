@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="mb-5">
+    <h1><i class="bi bi-person-circle me-2"></i>Acerca de Mí</h1>
+</div>
+
+<div class="row align-items-center">
+    <div class="col-lg-4 mb-4">
+        <div class="card card-custom text-center p-4">
+            <img src="{% static 'img/imagen2.jpg' %}" alt="Jairo" class="img-fluid rounded-3 mb-4" style="height: 300px; object-fit: cover;">
+            <h3 class="fw-bold mb-2">Jairo</h3>
+            <p class="text-muted mb-3">Estudiante de Programación Web</p>
+            <div class="d-flex justify-content-center gap-2">
+                <a href="#" class="btn btn-sm" style="background: linear-gradient(90deg, #6366f1, #a78bfa); color: white; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                    <i class="bi bi-facebook"></i>
+                </a>
+                <a href="#" class="btn btn-sm" style="background: linear-gradient(90deg, #06b6d4, #0891b2); color: white; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                    <i class="bi bi-twitter"></i>
+                </a>
+                <a href="#" class="btn btn-sm" style="background: linear-gradient(90deg, #ec4899, #f43f5e); color: white; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                    <i class="bi bi-instagram"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-8">
+        <div class="card card-custom p-4 mb-4">
+            <h4 class="fw-bold mb-3"><i class="bi bi-chat-quote me-2"></i>Mi Historia</h4>
+            <p class="text-muted mb-3">
+                Mi nombre es Jairo y soy un estudiante apasionado por la programación web. Este proyecto representa mi primer incursión en el desarrollo con Django, uno de los frameworks más populares de Python.
+            </p>
+            <p class="text-muted mb-3">
+                Estoy emocionado de aprender y desarrollar mis habilidades en el campo del desarrollo web. Cada línea de código que escribo es una oportunidad para crecer y mejorar como programador.
+            </p>
+        </div>
+
+        <div class="card card-custom p-4">
+            <h4 class="fw-bold mb-4"><i class="bi bi-lightbulb me-2"></i>Mis Habilidades</h4>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <p class="small text-muted fw-bold mb-2">Python & Django</p>
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar" style="background: linear-gradient(90deg, #6366f1, #a78bfa); width: 75%;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <p class="small text-muted fw-bold mb-2">HTML & CSS</p>
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar" style="background: linear-gradient(90deg, #34d399, #10b981); width: 85%;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <p class="small text-muted fw-bold mb-2">JavaScript</p>
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar" style="background: linear-gradient(90deg, #06b6d4, #0891b2); width: 65%;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <p class="small text-muted fw-bold mb-2">Bootstrap</p>
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar" style="background: linear-gradient(90deg, #fbbf24, #f59e0b); width: 80%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block title %}Detalle del Estudiante{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <h1><i class="bi bi-person-vcard me-2"></i>Detalle del Estudiante</h1>
+</div>
+
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card card-custom text-center">
+            {% if estudiante.fotografia %}
+                <img src="{{ estudiante.fotografia.url }}" alt="{{ estudiante.nombre }}" class="card-img-top" style="height: 300px; object-fit: cover;">
+            {% else %}
+                <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 300px;">
+                    <i class="bi bi-person-circle text-muted" style="font-size: 5rem;"></i>
+                </div>
+            {% endif %}
+            <div class="card-body">
+                <h5 class="card-title">{{ estudiante.nombre }}</h5>
+                <p class="text-muted small">{{ estudiante.appat }} {{ estudiante.apmat }}</p>
+                <span class="badge bg-primary fs-6">{{ estudiante.matricula }}</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-8">
+        <div class="card card-custom">
+            <div class="card-body">
+                <h5 class="card-title mb-4"><i class="bi bi-file-earmark-text me-2"></i>Información Personal</h5>
+                
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <p class="text-muted small mb-1"><i class="bi bi-person me-2"></i>Nombre Completo</p>
+                        <p class="fw-bold">{{ estudiante.nombre }} {{ estudiante.appat }} {{ estudiante.apmat }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="text-muted small mb-1"><i class="bi bi-barcode me-2"></i>Matrícula</p>
+                        <p class="fw-bold">{{ estudiante.matricula }}</p>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <p class="text-muted small mb-1"><i class="bi bi-credit-card me-2"></i>CURP</p>
+                        <p class="fw-bold">{{ estudiante.curp }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="text-muted small mb-1"><i class="bi bi-book me-2"></i>Carrera</p>
+                        <p class="fw-bold">
+                            <span class="badge" style="background: linear-gradient(90deg, #6366f1, #a78bfa);">
+                                {{ estudiante.carrera }}
+                            </span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <p class="text-muted small mb-1"><i class="bi bi-gear me-2"></i>Modalidad</p>
+                        <p class="fw-bold">
+                            <span class="badge bg-success">{{ estudiante.carrera.get_modalida }}</span>
+                        </p>
+                    </div>
+                </div>
+
+                <hr class="my-4">
+
+                <div class="d-flex gap-2">
+                    <a href="{% url 'editar_estudiante' estudiante.id %}" class="btn btn-info">
+                        <i class="bi bi-pencil-square me-2"></i>Editar
+                    </a>
+                    <a href="{% url 'eliminar_estudiante' estudiante.id %}" class="btn btn-danger">
+                        <i class="bi bi-trash me-2"></i>Eliminar
+                    </a>
+                    <a href="{% url 'lista_estudiantes' %}" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left me-2"></i>Volver a la Lista
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
